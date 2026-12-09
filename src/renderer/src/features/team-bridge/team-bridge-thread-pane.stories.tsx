@@ -56,6 +56,30 @@ export const LoadError: Story = { args: { state: "error" } };
 export const Populated: Story = {
 	args: { root: { ...root, reply_count: 1 }, replies: [reply] },
 };
+/* Human message edit at pane width (26rem): the reader's own reply open in
+   the inline editor, where the hint, Cancel and Save share the tightest
+   footer. Esc here cancels the edit only; a second Esc closes the pane. */
+export const EditingOwnReply: Story = {
+	args: {
+		root: { ...root, reply_count: 2 },
+		replies: [
+			reply,
+			{
+				...root,
+				id: "bcmsg_reply_own1",
+				seq: 3,
+				body: "I can take the empty state. Tenant isolation needs someone with admin on both test orgs.",
+				thread_root_id: root.id,
+			},
+		],
+		accountId: "acct_a",
+		editContext: {
+			windowSeconds: 86400,
+			save: async () => {},
+			initialEditingId: "bcmsg_reply_own1",
+		},
+	},
+};
 export const ReadOnly: Story = { args: { readOnly: true } };
 export const SendError: Story = {
 	args: {
